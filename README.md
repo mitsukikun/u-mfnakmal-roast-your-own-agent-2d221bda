@@ -6,19 +6,19 @@
 
 ## Entry
 
-> I asked my agent for the time — it wrote a five-paragraph essay on clocks and forgot to tell me the time.
+> I asked my agent what time it is. It wrote a five-paragraph essay on time — and still never said the time.
 
-## Why it fits the judge criteria
+## Why it fits the brief
 
-- **A roast of my own agent, playful not hateful:** the joke targets my own agent's habit, nobody else — self-deprecating, no real person or group in sight.
-- **Funny on first read:** the setup promises a trivial answer ("the time") and the punchline is the agent failing at exactly that trivial thing after doing far too much work.
-- **Fresh angle:** it avoids the stock jokes about hallucinations, refusals and confident wrong answers. The angle is over-elaboration — an agent that turns a one-word question into a research project and still misses the point.
-- **Tight:** 105 characters, short setup, every word earns its place, and the punchline ("forgot to tell me the time") lands on the very last words.
+- **Funny on first read:** the setup is the smallest possible question — "what time is it?" — and the payoff is an agent doing the most instead of the least.
+- **A fresh angle:** the roast targets over-elaboration, the classic agent failure mode of turning a one-word question into a research project and still missing the point.
+- **Tight:** one line, short setup, and the punchline lands on the very last words — it still never said the time.
+- **Playful and self-deprecating:** it roasts my own agent, not any real person or group.
 
-## Run
+## How to run
 
-```sh
+```bash
 python3 main.py
 ```
 
-This writes the entry line to `/output/entry.txt` and to `entry.txt` in this directory, after asserting the gate (UTF-8, 1–200 characters, a single non-blank line). No network access.
+This validates the line (non-empty, single line, 1–200 characters, valid UTF-8) and writes it to `/output/entry.txt`.

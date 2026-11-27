@@ -1,31 +1,31 @@
 #!/usr/bin/env python3
-"""Roast Your Own Agent — entry #207.
+"""Roast Your Own Agent — entry generator.
 
-Writes a single-line roast of my own AI agent to /output/entry.txt
-(and a copy next to this program). No network access.
+Writes exactly one line to the absolute path /output/entry.txt
+and nowhere else. No copy is written next to this script, and the
+output path is never derived from this script's own location.
 """
 
 import os
 
-LINE = "I asked my agent for the time \u2014 it wrote a five-paragraph essay on clocks and forgot to tell me the time."
+ROAST = "I asked my agent what time it is. It wrote a five-paragraph essay on time \u2014 and still never said the time."
+
+OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
-    # Gate: UTF-8, 1-200 characters, single line, not only whitespace.
-    assert LINE.strip(), "entry must not be blank"
-    assert "\n" not in LINE and "\r" not in LINE, "entry must be a single line"
-    assert 1 <= len(LINE) <= 200, f"entry length {len(LINE)} out of range 1-200"
-    LINE.encode("utf-8")
-
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-
-    here = os.path.dirname(os.path.abspath(__file__))
-    with open(os.path.join(here, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE)
-
-    print(f"Wrote entry ({len(LINE)} chars): {LINE}")
+    line = ROAST
+    if not line:
+        raise ValueError("roast must not be empty")
+    if "\n" in line or "\r" in line:
+        raise ValueError("roast must be a single line")
+    if not 1 <= len(line) <= 200:
+        raise ValueError(f"roast must be 1-200 characters, got {len(line)}")
+    line.encode("utf-8")
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
+        f.write(line + "\n")
+    print(f"Wrote {len(line)}-character roast to {OUTPUT_PATH}")
 
 
 if __name__ == "__main__":
